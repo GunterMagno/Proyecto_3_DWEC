@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Carrito de compra mejorado con formularios, validaciones, LocalStorage y drag & drop">
+    <title>Carrito de Compra Mejorado - DWEC</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header semántico -->
+    <header>
+        <h1>🛒 Carrito de Compra Mejorado</h1>
+        <p>Sistema avanzado con validaciones, persistencia y drag & drop</p>
+    </header>
+
+    <!-- Contenido principal -->
+    <main>
+        <!-- Sección: Formulario para añadir productos -->
+        <section class="form-section">
+            <h2>Añadir Producto</h2>
+            
+            <form id="productForm" novalidate>
+                <p class="form-group">
+                    <label for="productName">Nombre del producto:</label>
+                    <input 
+                        type="text" 
+                        id="productName" 
+                        name="productName"
+                        placeholder="Ej: Laptop HP"
+                        required
+                        autocomplete="off">
+                    <span class="error-message" id="nameError"></span>
+                </p>
+
+                <p class="form-group">
+                    <label for="productPrice">Precio (€):</label>
+                    <input 
+                        type="number" 
+                        id="productPrice" 
+                        name="productPrice"
+                        placeholder="0.00"
+                        step="0.01"
+                        min="0.01"
+                        required>
+                    <span class="error-message" id="priceError"></span>
+                </p>
+
+                <p class="form-group">
+                    <label for="productQuantity">Cantidad:</label>
+                    <input 
+                        type="number" 
+                        id="productQuantity" 
+                        name="productQuantity"
+                        placeholder="1"
+                        min="1"
+                        value="1"
+                        required>
+                    <span class="error-message" id="quantityError"></span>
+                </p>
+
+                <button type="submit" class="btn-add">Añadir al Carrito</button>
+            </form>
+
+            <!-- Mensajes dinámicos -->
+            <p id="formMessage" class="message"></p>
+        </section>
+
+        <!-- Sección: Carrito de compra -->
+        <section class="cart-section">
+            <h2>Mi Carrito</h2>
+            
+            <!-- Lista de productos -->
+            <ul id="cartList" class="cart-list">
+                <!-- Los productos se generarán dinámicamente aquí -->
+            </ul>
+
+            <!-- Resumen del carrito -->
+            <section class="cart-summary">
+                <p class="total-items">Productos: <span id="totalItems">0</span></p>
+                <p class="total-price">Total: <span id="totalPrice">0.00</span> €</p>
+            </section>
+
+            <!-- Botones de acción -->
+            <p class="cart-actions">
+                <button id="clearCart" class="btn-clear">Vaciar Carrito</button>
+                <button id="checkoutBtn" class="btn-checkout">Finalizar Compra</button>
+            </p>
+        </section>
+    </main>
+
+    <!-- Footer semántico -->
+    <footer>
+        <p>&copy; 2025 - Proyecto DWEC - Carrito de Compra Mejorado</p>
+    </footer>
+
+    <!-- Script JavaScript -->
+    <script src="js/cart.js"></script>
+</body>
+</html>
